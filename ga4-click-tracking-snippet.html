@@ -1,0 +1,60 @@
+<!--
+  GA4 setup for duty-stamp-2026.netlify.app
+  Property: "Duty Stamp 2026 Landing Page" (under your personal GA account)
+  Measurement ID: G-X0ZE8CRMGW
+
+  WHERE TO PASTE:
+  Paste this block just before the closing </head> tag of your page
+  (e.g. index_3.html — whichever file has the "Fill Up to Unlock the
+  Rest" button). That's it — just one block needed.
+-->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X0ZE8CRMGW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X0ZE8CRMGW');
+</script>
+
+<!--
+  GOOD NEWS: you don't need a custom click-tracking script.
+
+  GA4 has "Enhanced measurement" turned on by default for this property,
+  which automatically tracks "Outbound clicks" — any link that goes to
+  a different domain (like your Google Form at forms.gle) is
+  automatically logged as a click event, with zero extra code.
+
+  HOW TO VIEW THE CLICKS:
+  In GA4 (property: Duty Stamp 2026 Landing Page) go to
+  Reports > Engagement > Events, and look for "click" events where the
+  outbound parameter is true. You can filter by "link_url" containing
+  "forms.gle" to isolate just this button.
+  Realtime (Reports > Realtime) will show it instantly if you test by
+  clicking the button yourself right after the tag goes live.
+
+  Data can take a few hours to show up the first time, though Realtime
+  updates within seconds.
+-->
+
+<!-- OPTIONAL: only add this if you want a more specifically-named
+     event ("unlock_click") instead of relying on the generic outbound
+     click event above. Paste this second block near </body> if you
+     want it. -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var unlockBtn = document.querySelector('.unlock-btn');
+    if (unlockBtn) {
+      unlockBtn.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'unlock_click', {
+            event_category: 'engagement',
+            event_label: 'Fill Up to Unlock the Rest',
+            destination: unlockBtn.href
+          });
+        }
+      });
+    }
+  });
+</script>
